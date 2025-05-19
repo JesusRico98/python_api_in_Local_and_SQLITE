@@ -1,6 +1,6 @@
 from flask import Flask
 from routes.actors import actor_bp
-from routes.error import register_error_handlers
+from utils.error import register_error_handlers
 from conection import db
 
 def create_app():
