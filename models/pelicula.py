@@ -1,4 +1,6 @@
 from conection import db
+from models.pelicula_actor import pelicula_actor
+from models.pelicula_genero import pelicula_genero
 
 class Pelicula(db.Model):
     __tablename__ = 'pelicula'
@@ -11,5 +13,15 @@ class Pelicula(db.Model):
     poster = db.Column(db.String(200), nullable=False)
 
     director_id = db.Column(db.Integer, db.ForeignKey('director.id'), nullable=False)
-    generos = db.relationship('Genero', secondary='pelicula_genero', back_populates='peliculas')
-    actores = db.relationship('Actor', secondary='pelicula_actor', back_populates='peliculas')
+    
+    actores = db.relationship(
+        'Actor',
+        secondary=pelicula_actor,
+        back_populates='peliculas'
+    )
+
+    generos = db.relationship(
+        'Genero',
+        secondary=pelicula_genero,
+        back_populates='peliculas'
+    )
