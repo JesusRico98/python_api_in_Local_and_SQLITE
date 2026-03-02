@@ -1,9 +1,10 @@
 from flask import jsonify
 
-def handle_response(success=True, message="", data=None, code=200):
-    
-    return jsonify( {
+def handle_response(success: bool, message: str, data=None):
+    response = {
         "success": success,
         "message": message,
         "data": data
-    }), code
+    }
+    # Opcional: agregar código HTTP si lo deseas manejar desde aquí
+    return jsonify(response)

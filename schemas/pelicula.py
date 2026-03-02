@@ -9,5 +9,5 @@ class PeliculaSchema(ma.SQLAlchemyAutoSchema):
         include_relationships = True
 
     director = ma.Nested("DirectorSchema", only=("id", "nombre"))
-    genero = ma.Nested("GeneroSchema", many=True, only=("id", "nombre"))
+    generos  = ma.Nested("GeneroSchema", many=True, only=("id", "nombre"))
     actores = ma.Nested("ActorSchema", many=True, only=("id", "nombre"))
